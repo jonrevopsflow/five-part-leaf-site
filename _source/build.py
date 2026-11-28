@@ -72,7 +72,7 @@ def page(path,title,desc,active,body,dark_hdr=True):
 <link rel="icon" href="/assets/img/favicon.png"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,250..600;1,9..144,250..500&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<link rel="stylesheet" href="/assets/css/site.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 </head><body>
 {nav(active)}
@@ -80,14 +80,14 @@ def page(path,title,desc,active,body,dark_hdr=True):
 {body}
 </main>
 {footer()}
-<script src="/assets/js/gsap.min.js" defer></script><script src="/assets/js/ScrollTrigger.min.js" defer></script><script src="/assets/js/main.js?v=3" defer></script>
+<script src="/assets/js/gsap.min.js" defer></script><script src="/assets/js/ScrollTrigger.min.js" defer></script><script src="/assets/js/main.js?v=4" defer></script>
 </body></html>'''
     p=os.path.join(OUT,path.strip('/'),'index.html') if path!='/404' else os.path.join(OUT,'404.html')
     os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w').write(doc)
 
 def phero(eyebrow,h1,lead='',crumbs=None,actions=''):
     cr=''
-    if crumbs: cr='<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>'+''.join(f'<span>/</span><a href="{h}">{e(n)}</a>' if h else f'<span>/</span><span>{e(n)}</span>' for h,n in crumbs)+'</nav>'
+    if crumbs: cr='<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>'+''.join(f'<span>/</span><a href="{h}">{n}</a>' if h else f'<span>/</span><span aria-current="page">{n}</span>' for h,n in crumbs)+'</nav>'
     return f'''<section class="phero dark"><div class="hero-bg"></div><div class="weave"></div><img class="phero-leaf" src="/assets/img/leaf-gold.webp" alt="" aria-hidden="true" data-speed="1.2">
 <div class="wrap">{cr}<p class="eyebrow on-dark">{eyebrow}</p><h1 data-split>{h1}</h1>{f'<p class="lead">{lead}</p>' if lead else ''}{actions}</div></section>'''
 
@@ -114,7 +114,7 @@ ESSAYS=[
   'List the decisions and recurring responsibilities that will determine whether the new location works. Ask which leaders have demonstrated relevant strengths and where they will need support. The leader who spots the demand opportunity might work closely with the operator who can test staffing assumptions, while someone with coaching experience helps the new manager build confidence.',
   'Try those roles on a milestone with a review date. Watch whether information reaches the right people, whether decisions are clear, and whether the distribution of work is sustainable. If a gap remains after that trial, the team can decide whether to develop the capability internally or bring in help.'])]
 def essays_html(exclude=None):
-    return '<div class="essays" data-stagger>'+''.join(f'<a class="essay" href="/perspectives/{s}/"><span class="idx">{c}</span><h3>{t}</h3><p>{d}</p><span class="link">Read the essay {ARR}</span></a>' for s,c,t,d,_ in ESSAYS if s!=exclude)+'</div>'
+    return '<div class="essays'+(' two' if exclude else '')+'" data-stagger>'+''.join(f'<a class="essay" href="/perspectives/{s}/"><span class="idx">{c}</span><h3>{t}</h3><p>{d}</p><span class="link">Read the essay {ARR}</span></a>' for s,c,t,d,_ in ESSAYS if s!=exclude)+'</div>'
 
 WB=[('Vision &amp; Strategy','Clarify a direction people can use.'),('Execution &amp; Operations','Make important work easier to carry through.'),('People Leadership &amp; Development','Give overlooked strengths room to develop.'),('Collaboration &amp; Alignment','Build shared understanding across the team.'),('Business &amp; Growth','Explore opportunity with disciplined tests.'),('Building the Whole Leadership Team','Bring the five dimensions into practice.')]
 def books_html():
@@ -195,7 +195,7 @@ page('/','Five Part Leaf | Leadership & Strategic Growth Advisory','Five Part Le
 # ---------------- ABOUT
 VALUES=[('People First','Every person deserves to be heard, understood, and given opportunities to realize their potential.'),('Integrity &amp; Transparency','We act honestly, make evidence-based recommendations, and hold ourselves accountable.'),('Respect &amp; Dignity','We honor individuals, their experiences, their contributions, and their aspirations. We approach difficult conversations with compassion and professionalism.'),('Strength Through Alignment','We bring complementary capabilities together, develop talent, and create teams that work effectively toward shared goals.'),('Purposeful, Sustainable Growth','We turn insight into action, measure meaningful progress, and pursue lasting results for people and organizations.')]
 about=phero('About Five Part Leaf','Build the business by developing its people.','What is right for people and what is right for the business should strengthen each other.',[('/about/','About')])+f'''
-<section class="sec cream"><div class="wrap"><p class="eyebrow">Our mission</p>
+<section class="sec cream mission-sec"><div class="wrap mission-grid"><div class="mission-side"><p class="eyebrow">Our mission</p><img class="mission-leaf" src="/assets/img/leaf-gold.webp" alt="" aria-hidden="true" loading="lazy"></div>
 <p class="mission" data-scrub-words>To unlock the potential within people and organizations through meaningful human connection, thoughtful assessment, and strategic alignment—developing talent, strengthening teams, and creating sustainable growth.</p></div></section>
 <section class="sec"><div class="wrap split">
 <div><p class="eyebrow">Meet the founder</p><h2 class="h2" data-split>Mayumi Auert</h2><p class="idx" style="margin:18px 0 26px">FOUNDER, FIVE PART LEAF</p>
